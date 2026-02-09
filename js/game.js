@@ -1,4 +1,33 @@
 // Основная логика игры
+
+const SaveManager = {
+    key: 'word_wonders_simple',
+    
+    save(game) {
+        const data = {
+            l: game.state.level,    // level
+            s: game.state.score,    // score
+            d: game.state.dailyDate, // daily date
+            c: game.state.dailyCompleted // daily completed
+        };
+        localStorage.setItem(this.key, JSON.stringify(data));
+    },
+    
+    load(game) {
+        const saved = localStorage.getItem(this.key);
+        if (!saved) return;
+        
+        const data = JSON.parse(saved);
+        game.state.level = data.l || 1;
+        game.state.score = data.s || 0;
+        game.state.dailyDate = data.d;
+        game.state.dailyCompleted = data.c || false;
+    },
+    
+    delete() {
+        localStorage.removeItem(this.key);
+    }
+};
 class Game {
     constructor() {
         this.animationManager = new AnimationManager();
@@ -15,6 +44,7 @@ class Game {
         };
         
         this.init();
+        SaveManager.load(this);
     }
     
     init() {
@@ -256,7 +286,7 @@ class Game {
                 
                 // Показываем сообщение
                 UI.showMessage(`+${points} очков!`, "✨");
-                
+                SaveManager.save(this);
                 // Проигрываем звук
                 if (typeof GameSoundGenerator !== 'undefined') {
                     GameSoundGenerator.playLevelUp();
