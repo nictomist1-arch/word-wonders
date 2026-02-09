@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rampart+One&display=swap');
+    </style>
+    <title>Word Wonders</title>
+    <!-- Сначала стили -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Главное меню -->
+    <div id="mainScreen" class="screen active">
+        <!-- Header -->
+        <div class="logo">
+            <h1>WORD WONDERS</h1>
+            <p>Собирай слова из букв</p>
+        </div>
+        <!-- Start Buttons -->
+        <div class="mode-buttons">
+            <button id="infiniteMode" class="mode-btn">
+                <div>Бесконечная игра</div>
+                <div class="subtitle">Уровни со сложностью</div>
+            </button>
+            
+            <button id="dailyMode" class="mode-btn">
+                <div>Слово дня</div>
+                <div class="subtitle">Новая тема каждый день</div>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Игровой экран -->
+    <div id="gameScreen" class="screen">
+        <!-- Header ststs -->
+        <div class="game-header">
+            <button id="backBtn" class="icon-btn">←</button>
+            <div class="stats">
+                <div class="stat">🎯 <span id="currentLevel">1</span></div>
+                <div class="stat">⭐ <span id="score">0</span></div>
+                <div class="stat">❤️ <span id="attempts">5</span></div>
+            </div>
+            <button id="resetBtn" class="icon-btn">↺</button>
+        </div>
+        <!-- Word area -->
+        <div class="words-area">
+            <div id="wordsGrid" class="words-grid"></div>
+            <div class="word-info" id="wordInfo">Найди все слова</div>
+        </div>
+        <!-- Input area -->
+        <div class="input-area">
+            <div id="currentInput" class="current-input"></div>
+            <div class="circle-input" id="circleInput"></div>
+        </div>
+    </div>
+    
+    <!-- Экран результатов -->
+    <div id="resultScreen" class="screen">
+        <div id="resultIcon" class="result-icon">🎉</div>
+        <h2 id="resultTitle">Уровень пройден!</h2>
+        <p id="resultMessage">Отлично!</p>
+
+        <div class="result-stats">
+            <div>Найдено слов: <span id="resultFound">0/0</span></div>
+            <div>Заработано очков: <span id="resultScore">0</span></div>
+            <div>Новый уровень: <span id="resultNextLevel">2</span></div>
+        </div>
+
+        <div class="result-buttons">
+            <button id="nextLevelBtn" class="mode-btn">Следующий уровень</button>
+            <button id="backToMenuBtn" class="mode-btn">В меню</button>
+        </div>
+    </div>
+
+    <!-- Подключаем скрипты в правильном порядке -->
+    <script src="data/words.js"></script>  <!-- 1. Данные -->
+    <script src="js/config.js"></script>   <!-- 2. Конфигурация -->
+    <script src="js/animations.js"></script> <!-- Анимации -->
+    <script src="js/sound_generator.js"></script> <!-- Звуки -->
+    <script src="js/utils.js"></script>    <!-- 3. Утилиты -->
+    <script src="js/ui.js"></script>       <!-- 4. Интерфейс -->
+    <script src="js/game.js"></script>     <!-- 5. Логика игры -->
+    
+    <script>
+        // Инициализация игры после загрузки страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация звуков
+            if (typeof GameSoundGenerator !== 'undefined') {
+                GameSoundGenerator.init();
+                
+                // Активируем звуки после первого клика пользователя
+                document.addEventListener('click', function activateSound() {
+                    GameSoundGenerator.activate();
+                    document.removeEventListener('click', activateSound);
+                }, { once: true });
+            }
+            
+            // Создаем игру
+            const game = new Game();
+            
+            // Сохраняем в window для глобального доступа
+            window.game = game;
+            console.log('Игра загружена. Используйте window.game для отладки');
+        });
+    </script>
+</body>
+</html>
